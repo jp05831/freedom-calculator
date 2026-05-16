@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #f4f7ed;
+  --color-primary-100: #e5ebda;
+  --color-primary-200: #cdd9b8;
+  --color-primary-300: #b5c796;
+  --color-primary-400: #a7bb7a;
+  --color-primary-500: #9AAF5E;
+  --color-primary-600: #8a9e54;
+  --color-primary-700: #7A8F4A;
+  --color-primary-800: #5a6a37;
+  --color-primary-900: #3a4624;
+  --color-dark: #1a1a1a;
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #1a1a1a;
+}
+
+body {
+  background: #ffffff;
+  color: var(--foreground);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Smooth focus transitions */
+input:focus, button:focus {
+  outline: none;
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* Pulse animation for CTA */
+@keyframes pulse-subtle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+/* Button twitch on page load */
+@keyframes twitch {
+  0%, 100% { transform: translateX(0); }
+  10% { transform: translateX(-3px); }
+  20% { transform: translateX(3px); }
+  30% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  50% { transform: translateX(0); }
+}
+
+.animate-twitch {
+  animation: twitch 0.5s ease-in-out 1s 1;
+}
+
+.animate-twitch-repeat {
+  animation: twitch 0.5s ease-in-out 1s 1, twitch 0.5s ease-in-out 10s infinite;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #7A8F4A 0%, #9AAF5E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
